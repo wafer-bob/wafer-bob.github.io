@@ -256,6 +256,71 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   margin-left: 0.1rem;
 }
 
+/* ============ Education Box ============ */
+.edu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.edu-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.edu-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+  border-color: #d8d8d8;
+}
+.edu-logo {
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.edu-logo img {
+  max-width: 56px;
+  max-height: 56px;
+  object-fit: contain;
+}
+.edu-text {
+  flex: 1;
+  min-width: 0;
+}
+.edu-text p { margin: 0.2rem 0; }
+.edu-degree {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.35;
+}
+.edu-school {
+  font-size: 0.88rem;
+  color: #555;
+  line-height: 1.35;
+}
+.edu-school a {
+  color: #186fa3;
+  font-weight: 500;
+}
+.edu-detail {
+  font-size: 0.84rem;
+  color: #777;
+  line-height: 1.45;
+  margin-top: 0.25rem;
+}
+.edu-detail em {
+  font-style: normal;
+  color: #999;
+}
+
 /* ============ Responsive ============ */
 @media (max-width: 900px) {
   #main {
@@ -269,8 +334,11 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
     max-width: 320px;
     margin: 0 auto;
   }
-  .paper-box { flex-direction: column; }
+  .paper-box { flex-direction: column; align-items: stretch; }
   .paper-box-image { flex: 0 0 auto; }
+  .paper-box-text .paper-links { white-space: normal; }
+  .paper-box-text .paper-venue { width: auto; margin-right: 0.6rem; }
+  .edu-container { grid-template-columns: 1fr; }
   .greedy-nav ul { gap: 0.9rem; }
   .greedy-nav a { font-size: 0.85rem; }
 }
@@ -279,4 +347,7 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   .author__avatar img { width: 160px; height: 160px; }
   #main { padding: 0 1rem; }
   .page__content h1 { font-size: 1.35rem; }
+  .edu-box { padding: 0.75rem 0.85rem; gap: 0.75rem; }
+  .edu-logo { flex: 0 0 40px; }
+  .edu-logo img { max-width: 40px; max-height: 40px; }
 }
