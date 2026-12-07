@@ -1,6 +1,7 @@
 /* ============ Reset & Base ============ */
 * { box-sizing: border-box; }
 html {
+  font-size: 15px;
   scrollbar-gutter: stable;
   overflow-y: scroll;
 }
@@ -9,13 +10,13 @@ html, body {
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
     "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.5;
   color: #2b2b2b;
   background: #fdfdfd;
   -webkit-font-smoothing: antialiased;
 }
-a { color: #186fa3; text-decoration: none; }
+a { color: #3b5998; text-decoration: none; }
 a:hover { color: #e6582a; text-decoration: underline; }
 img { max-width: 100%; display: block; }
 hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
@@ -61,20 +62,21 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
 
 /* ============ Main Layout ============ */
 #main {
-  max-width: 1280px;
-  margin: 2rem auto 5rem;
+  max-width: 1260px;
+  margin: 1.5rem auto 3.5rem;
   padding: 0 1.5rem;
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 215px minmax(0, 1fr);
   gap: 2.5rem;
 }
+#main > article { min-width: 0; }
 
 /* ============ Sidebar ============ */
 .sidebar {
   position: sticky;
-  top: calc(3.4rem + 2rem);
+  top: calc(3.4rem + 1.5rem);
   align-self: start;
-  width: 240px;
+  width: 215px;
 }
 .author__avatar img {
   width: 200px;
@@ -83,7 +85,7 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   border: 3px solid #fff;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
   object-fit: cover;
-  margin: 0 0 1rem;
+  margin: 0 0 0.7rem;
 }
 .author__name {
   font-family: -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto",
@@ -98,17 +100,17 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   font-size: 0.92rem;
   color: #555;
   text-align: left;
-  margin: 0 0 1rem;
-  line-height: 1.45;
+  margin: 0 0 0.7rem;
+  line-height: 1.4;
 }
 .author__urls {
   list-style: none;
   padding: 0;
-  margin: 1rem 0 0;
+  margin: 0.5rem 0 0;
 }
 .author__urls li {
-  padding: 0.35rem 0;
-  font-size: 0.95rem;
+  padding: 0.25rem 0;
+  font-size: 0.92rem;
   color: #444;
 }
 .author__urls li i {
@@ -123,13 +125,13 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
 /* ============ Article Content ============ */
 .page__content {
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.55;
 }
 .page__content h1 {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  margin: 2.2rem 0 1.1rem;
-  padding-bottom: 0.4rem;
+  margin: 1.8rem 0 0.8rem;
+  padding-bottom: 0.3rem;
   border-bottom: 1px solid #eaeaea;
   color: #1a1a1a;
   scroll-margin-top: 70px;
@@ -141,16 +143,23 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   margin: 1.6rem 0 0.8rem;
 }
 .page__content h2.pub-subhead {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: #444;
-  margin: 1.8rem 0 0.6rem;
+  margin: 1.1rem 0 0.4rem;
   padding-left: 0.6rem;
   border-left: 3px solid #c0392b;
 }
-.page__content p { margin: 0.6rem 0; }
+.page__content p { margin: 0.5rem 0; }
+.news-box {
+  background: #f7f8f9;
+  border: 1px solid #edeef0;
+  border-radius: 8px;
+  padding: 0.55rem 1rem 0.55rem 0.4rem;
+}
+.news-box ul { margin: 0.1rem 0; }
 .page__content ul { padding-left: 1.4rem; }
-.page__content ul li { margin: 0.3rem 0; }
+.page__content ul li { margin: 0.2rem 0; }
 .page__content strong { color: #1a1a1a; }
 
 /* ============ Paper Box (card style) ============ */
@@ -158,9 +167,9 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   position: relative;
   display: flex;
   align-items: center;
-  gap: 1.4rem;
-  padding: 1.2rem 1.4rem;
-  margin: 1rem 0;
+  gap: 1.2rem;
+  padding: 0.9rem 1.1rem;
+  margin: 0.75rem 0;
   scroll-margin-top: 70px;
   background: #fff;
   border: 1px solid #ececec;
@@ -175,7 +184,7 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
 }
 
 .paper-box-image {
-  flex: 0 0 260px;
+  flex: 0 0 230px;
   position: relative;
 }
 .paper-ribbon {
@@ -220,34 +229,51 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
 .paper-box-text p { margin: 0.35rem 0; }
 .paper-box-text a { word-break: break-word; }
 .paper-box-text .paper-title {
-  font-size: 1.1rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: #1a1a1a;
-  line-height: 1.4;
-  margin: 0 0 0.4rem;
+  line-height: 1.35;
+  margin: 0 0 0.25rem;
 }
 .paper-box-text .paper-authors {
-  font-size: 0.9rem;
+  font-size: 0.87rem;
   color: #444;
   line-height: 1.4;
-  margin: 0.15rem 0 0;
+  margin: 0.1rem 0 0;
 }
 .paper-box-text .paper-venue {
   display: inline-block;
-  width: 120px;
-  font-size: 0.9rem;
+  padding: 0.05rem 0.45rem;
+  margin-right: 0.15rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  font-style: italic;
-  color: #c0392b;
+  color: #b3261e;
+  background: #fdecea;
+  border: 1px solid #f6cfc9;
+  border-radius: 4px;
 }
 .paper-box-text .paper-links {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  margin: 0.4rem 0 0;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  margin: 0.3rem 0 0;
   white-space: nowrap;
 }
 .paper-box-text .paper-links a {
-  margin-right: 0.4rem;
+  display: inline-block;
+  padding: 0.02rem 0.45rem;
+  margin-right: 0.3rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #3b5998;
+  background: #fbfcfd;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+}
+.paper-box-text .paper-links a:hover {
+  color: #3b5998;
+  background: #eef3f9;
+  border-color: #224b8d;
+  text-decoration: none;
 }
 .paper-box-text .paper-links .paper-stars {
   display: inline-block;
@@ -256,75 +282,62 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   margin-left: 0.1rem;
 }
 
-/* ============ Education Box ============ */
-.edu-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1rem;
-  margin: 1rem 0;
+/* ============ Education ============ */
+.edu-list {
+  padding-left: 1.4rem;
+  margin: 0.6rem 0;
 }
-.edu-box {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
-  background: #fff;
-  border: 1px solid #ececec;
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-.edu-box:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
-  border-color: #d8d8d8;
-}
-.edu-logo {
-  flex: 0 0 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.edu-logo img {
-  max-width: 56px;
-  max-height: 56px;
-  object-fit: contain;
-}
-.edu-text {
-  flex: 1;
-  min-width: 0;
-}
-.edu-text p { margin: 0.2rem 0; }
-.edu-degree {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  line-height: 1.35;
-}
-.edu-school {
-  font-size: 0.88rem;
-  color: #555;
-  line-height: 1.35;
-}
-.edu-school a {
-  color: #186fa3;
-  font-weight: 500;
-}
-.edu-detail {
-  font-size: 0.84rem;
-  color: #777;
+.edu-list > li {
+  margin: 0.45rem 0;
   line-height: 1.45;
-  margin-top: 0.25rem;
 }
-.edu-detail em {
-  font-style: normal;
-  color: #999;
+.edu-list > li img {
+  display: inline-block;
+  width: auto;
+  height: 1.3em;
+  vertical-align: -0.2em;
+  margin: 0 0.25rem;
 }
+.edu-sub {
+  list-style: circle;
+  margin: 0.1rem 0 0 0.9rem;
+  padding-left: 1rem;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #666;
+}
+.edu-sub li { margin: 0.1rem 0; line-height: 1.45; }
+
+/* ============ Internships ============ */
+.exp-list {
+  padding-left: 1.4rem;
+  margin: 0.6rem 0;
+}
+.exp-list > li {
+  margin: 0.45rem 0;
+  line-height: 1.45;
+}
+.exp-list .exp-logo {
+  display: inline-block;
+  width: auto;
+  height: 1.3em;
+  vertical-align: -0.2em;
+  margin: 0 0.25rem;
+}
+.exp-sub {
+  list-style: circle;
+  margin: 0.1rem 0 0 0.9rem;
+  padding-left: 1rem;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #666;
+}
+.exp-sub li { margin: 0.1rem 0; line-height: 1.45; }
 
 /* ============ Responsive ============ */
 @media (max-width: 900px) {
   #main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
   .sidebar {
@@ -338,7 +351,6 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   .paper-box-image { flex: 0 0 auto; }
   .paper-box-text .paper-links { white-space: normal; }
   .paper-box-text .paper-venue { width: auto; margin-right: 0.6rem; }
-  .edu-container { grid-template-columns: 1fr; }
   .greedy-nav ul { gap: 0.9rem; }
   .greedy-nav a { font-size: 0.85rem; }
 }
@@ -347,7 +359,8 @@ hr { border: none; border-top: 1px solid #eaeaea; margin: 1.5rem 0; }
   .author__avatar img { width: 160px; height: 160px; }
   #main { padding: 0 1rem; }
   .page__content h1 { font-size: 1.35rem; }
-  .edu-box { padding: 0.75rem 0.85rem; gap: 0.75rem; }
-  .edu-logo { flex: 0 0 40px; }
-  .edu-logo img { max-width: 40px; max-height: 40px; }
+  .masthead__inner-wrap { padding: 0.6rem 1rem; }
+  .greedy-nav .home-link { display: none; }
+  .greedy-nav ul { gap: 0.85rem; }
+  .greedy-nav a { font-size: 0.86rem; }
 }
